@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>APIs e Ferramentas — Fulltickets</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="components.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+
+  <!-- =====================================================
+       NAVBAR
+  ===================================================== -->
+  <header class="navbar">
+    <div class="navbar__left">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <img class="logo__full" src="horizontal-principal-light.png" alt="Fulltickets" />
+        <img class="logo__icon-only" src="icon-fulltickets.png" alt="Fulltickets" />
+      </a>
+
+      <div class="navbar__divider"></div>
+
+      <a href="#" class="navbar__link">Minha conta</a>
+    </div>
+
+    <div class="navbar__right">
+      <!-- Theme toggle (Light/Dark) -->
+      <button class="btn btn--icon" id="theme-toggle" aria-label="Alternar tema">
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+
+      <!-- Menu + Avatar chip -->
+      <div class="navbar__menu-wrapper">
+        <button class="btn btn--menu" id="menu-toggle" aria-haspopup="true" aria-expanded="false">
+          <span style="font-size: var(--font-size-14); font-weight: var(--font-weight-medium);">Menu</span>
+          <span class="avatar avatar--sm" style="background: var(--accent); color: white; font-size: 10px; font-weight: 600;">MA</span>
+        </button>
+
+        <!-- User Dropdown -->
+        <div class="user-dropdown" id="user-dropdown" role="menu">
+          <div class="user-dropdown__handle"></div>
+          <div class="user-dropdown__header">
+            <div class="user-dropdown__avatar">
+              <img src="https://www.figma.com/api/mcp/asset/e4a0d82b-a157-405c-bfdc-1913da272bc0" alt="Maria Angela" onerror="this.style.display='none'; this.parentElement.textContent='MA';" />
+            </div>
+            <div class="user-dropdown__user-info">
+              <span class="user-dropdown__name">Maria Angela</span>
+              <span class="user-dropdown__email">mariangela@gmail.com</span>
+            </div>
+          </div>
+          <ul class="user-dropdown__list">
+            <li>
+              <a href="#" class="user-dropdown__item" role="menuitem">
+                <span class="user-dropdown__item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M15.75 10.5C15.75 12.0188 14.5188 13.25 13 13.25C11.4812 13.25 10.25 12.0188 10.25 10.5C10.25 8.98122 11.4812 7.75 13 7.75C14.5188 7.75 15.75 8.98122 15.75 10.5Z"/>
+                    <path d="M6.5 20.0001L7.06 19.0194C7.95 17.4616 9.607 16.5001 11.402 16.5001H14.598C16.393 16.5001 18.049 17.4616 18.94 19.0194L19.5 20.0001"/>
+                  </svg>
+                </span>
+                <span class="user-dropdown__item-label">Minha Conta</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="user-dropdown__item" role="menuitem">
+                <span class="user-dropdown__item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 11.516C4 10.403 4.338 9.317 4.968 8.4C5.599 7.483 6.493 6.779 7.532 6.381C8.571 5.982 9.706 5.909 10.788 6.169C11.87 6.43 12.847 7.012 13.591 7.84C13.643 7.896 13.707 7.941 13.777 7.971C13.847 8.002 13.923 8.018 14 8.018C14.077 8.018 14.153 8.002 14.223 7.971C14.293 7.941 14.357 7.896 14.409 7.84C15.15 7.007 16.128 6.42 17.212 6.156C18.295 5.892 19.434 5.964 20.475 6.364C21.516 6.763 22.411 7.47 23.041 8.39C23.671 9.311 24.005 10.401 24 11.516C24 13.806 22.5 15.516 21 17.016L15.508 22.329C15.322 22.543 15.092 22.715 14.834 22.833C14.576 22.952 14.296 23.014 14.012 23.016C13.729 23.018 13.448 22.959 13.188 22.844C12.929 22.729 12.697 22.56 12.508 22.348L7 17.016C5.5 15.516 4 13.816 4 11.516Z"/>
+                  </svg>
+                </span>
+                <span class="user-dropdown__item-label">Favoritos</span>
+                <span class="user-dropdown__item-chevron">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 8C10 8 16 12.419 16 14C16 15.581 10 20 10 20"/>
+                  </svg>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="user-dropdown__item" role="menuitem">
+                <span class="user-dropdown__item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                    <path d="M3.464 10.344C3.216 10.344 2.989 10.142 3 9.879C3.067 8.337 3.255 7.333 3.78 6.539C4.082 6.082 4.458 5.685 4.889 5.365C6.056 4.5 7.701 4.5 10.993 4.5H15.007C18.299 4.5 19.944 4.5 21.111 5.365C21.542 5.685 21.918 6.082 22.22 6.539C22.745 7.333 22.933 8.337 23 9.878C23.011 10.142 22.784 10.344 22.535 10.344C21.149 10.344 20.026 11.533 20.026 13C20.026 14.467 21.149 15.656 22.535 15.656C22.784 15.656 23.011 15.858 23 16.122C22.933 17.663 22.745 18.667 22.22 19.461C21.918 19.918 21.542 20.315 21.111 20.635C19.944 21.5 18.299 21.5 15.007 21.5H10.993C7.701 21.5 6.056 21.5 4.889 20.635C4.458 20.315 4.082 19.918 3.78 19.461C3.255 18.667 3.067 17.663 3 16.121C2.989 15.858 3.216 15.656 3.464 15.656C4.85 15.656 5.974 14.467 5.974 13C5.974 11.533 4.85 10.344 3.464 10.344Z"/>
+                    <path d="M10 4.5V21.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="user-dropdown__item-label">Meus Ingressos</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="user-dropdown__item" role="menuitem">
+                <span class="user-dropdown__item-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                    <path d="M9.278 9.288C10.118 9.132 10.846 9.467 11.536 9.979C12.212 10.481 12.989 11.26 13.946 12.217L15.784 14.055C16.74 15.011 17.519 15.788 18.022 16.465C18.534 17.154 18.868 17.882 18.712 18.723C18.556 19.564 17.982 20.123 17.256 20.583C16.544 21.034 15.539 21.479 14.303 22.028L10.995 23.499C8.931 24.416 7.308 25.139 6.076 25.494C4.884 25.838 3.714 25.942 2.886 25.114C2.059 24.287 2.163 23.117 2.506 21.925C2.861 20.693 3.584 19.07 4.501 17.006L5.972 13.697C6.521 12.461 6.966 11.456 7.417 10.744C7.877 10.019 8.437 9.444 9.278 9.288ZM5.163 19.223C4.594 20.524 4.179 21.537 3.948 22.341C3.617 23.488 3.762 23.869 3.947 24.054C4.131 24.238 4.512 24.383 5.66 24.053C6.463 23.821 7.476 23.405 8.777 22.837L5.163 19.223ZM5.872 17.615L10.031 21.97L13.626 20.687L7.313 14.373L5.872 17.615ZM9.551 10.763C9.314 10.807 9.054 10.964 8.685 11.547C8.463 11.897 8.237 12.347 7.972 12.917L15.031 19.97C15.654 19.763 16.103 19.537 16.454 19.315C17.036 18.946 17.194 18.687 17.238 18.449C17.282 18.212 17.229 17.913 16.818 17.359C16.397 16.793 15.714 16.107 14.723 15.116L12.885 13.277C11.894 12.286 11.208 11.604 10.641 11.183C10.087 10.772 9.789 10.719 9.551 10.763ZM22.001 15.25C22.415 15.25 22.751 15.586 22.751 16V16.02C22.751 16.434 22.415 16.769 22.001 16.77C21.587 16.77 21.251 16.434 21.251 16.02V16C21.251 15.586 21.587 15.25 22.001 15.25ZM18.425 13.52C20.275 11.305 22.42 11.581 23.385 12.159C23.74 12.372 23.856 12.832 23.644 13.188C23.431 13.543 22.971 13.659 22.616 13.446C22.248 13.226 20.926 12.864 19.576 14.48C19.31 14.798 18.838 14.841 18.52 14.575C18.202 14.31 18.16 13.837 18.425 13.52ZM19.47 7.47C19.763 7.177 20.238 7.177 20.531 7.47C20.823 7.763 20.823 8.237 20.531 8.53L17.531 11.53C17.238 11.823 16.763 11.823 16.47 11.53C16.177 11.237 16.177 10.763 16.47 10.47L19.47 7.47ZM23.001 8.25C23.415 8.25 23.751 8.586 23.751 9V9.02C23.751 9.434 23.415 9.769 23.001 9.77C22.587 9.77 22.251 9.434 22.251 9.02V9C22.251 8.586 22.587 8.25 23.001 8.25ZM14.813 4.356C15.168 4.144 15.629 4.26 15.841 4.615C16.419 5.581 16.695 7.726 14.481 9.575C14.163 9.841 13.691 9.798 13.425 9.48C13.16 9.163 13.202 8.69 13.52 8.425C15.136 7.075 14.774 5.753 14.554 5.385C14.342 5.029 14.458 4.569 14.813 4.356ZM12.001 5.25C12.415 5.25 12.751 5.586 12.751 6V6.02C12.751 6.434 12.415 6.769 12.001 6.77C11.587 6.77 11.251 6.434 11.251 6.02V6C11.251 5.586 11.587 5.25 12.001 5.25ZM19.001 4.25C19.415 4.25 19.751 4.586 19.751 5V5.02C19.751 5.434 19.415 5.769 19.001 5.77C18.587 5.77 18.251 5.434 18.251 5.02V5C18.251 4.586 18.587 4.25 19.001 4.25Z"/>
+                  </svg>
+                </span>
+                <span class="user-dropdown__item-label">Meus Eventos</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="user-dropdown__item" role="menuitem">
+                <span class="user-dropdown__item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6V14M16 10H8"/>
+                  </svg>
+                </span>
+                <span class="user-dropdown__item-label">Criar Evento</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="user-dropdown__item" role="menuitem">
+                <span class="user-dropdown__item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.5 9.5C9.5 8.119 10.619 7 12 7C13.381 7 14.5 8.119 14.5 9.5C14.5 10.357 14.069 11.113 13.412 11.564C12.728 12.032 12 12.672 12 13.5"/>
+                    <path d="M12.0001 17H12.009" stroke-width="2"/>
+                  </svg>
+                </span>
+                <span class="user-dropdown__item-label">Central de Ajuda</span>
+              </a>
+            </li>
+            <li><div class="user-dropdown__divider"></div></li>
+            <li>
+              <a href="#" class="user-dropdown__item user-dropdown__item--danger" role="menuitem">
+                <span class="user-dropdown__item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 7C14.453 5.907 14.315 5.21 13.903 4.674C13.743 4.466 13.556 4.28 13.348 4.12C12.538 3.5 11.363 3.5 9.013 3.5H8.512C5.678 3.5 4.261 3.5 3.38 4.379C2.5 5.257 2.5 6.672 2.5 9.5V16.5C2.5 19.328 2.5 20.743 3.38 21.621C4.261 22.5 5.678 22.5 8.512 22.5H9.013C11.363 22.5 12.538 22.5 13.348 21.88C13.556 21.721 13.743 21.534 13.903 21.326C14.315 20.79 14.453 20.093 14.5 19"/>
+                    <path d="M20.5 13H8.5M18 16.5C18 16.5 21.5 13.922 21.5 13C21.5 12.078 18 9.5 18 9.5"/>
+                  </svg>
+                </span>
+                <span class="user-dropdown__item-label">Sair</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Backdrop do user dropdown -->
+  <div class="user-dropdown-backdrop" id="user-dropdown-backdrop"></div>
+
+  <!-- Nav Carrossel Mobile -->
+  <div class="mobile-nav-carousel" id="mobile-nav-carousel">
+    <a href="index.html" class="mobile-nav-carousel__item">
+      <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="9" cy="9" r="7.5"/>
+        <path d="M11.0625 7.125C11.0625 8.2641 10.1391 9.1875 9 9.1875C7.8609 9.1875 6.9375 8.2641 6.9375 7.125C6.9375 5.9859 7.8609 5.0625 9 5.0625C10.1391 5.0625 11.0625 5.9859 11.0625 7.125Z"/>
+        <path d="M4.125 14.25L4.5453 13.5145C5.213 12.3461 6.4555 11.625 7.8012 11.625H10.1988C11.5445 11.625 12.787 12.3461 13.4547 13.5145L13.875 14.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Meus Dados
+    </a>
+    <a href="produtor.html" class="mobile-nav-carousel__item">
+      <svg width="16" height="16" viewBox="36 86 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M46.8751 103.5H49.5001C49.8979 103.5 50.2794 103.342 50.5607 103.061C50.842 102.779 51.0001 102.398 51.0001 102V93M51.0001 93C51.0006 92.7623 50.9541 92.5269 50.8633 92.3073C50.7724 92.0877 50.6389 91.8883 50.4706 91.7205L47.7796 89.0295C47.6118 88.8611 47.4124 88.7277 47.1928 88.6368C46.9732 88.5459 46.7377 88.4994 46.5001 88.5M51.0001 93H47.2501C47.0511 93 46.8604 92.921 46.7197 92.7803C46.5791 92.6397 46.5001 92.4489 46.5001 92.25V88.5M46.5001 88.5H40.5001C40.1022 88.5 39.7207 88.658 39.4394 88.9393C39.1581 89.2206 39.0001 89.6022 39.0001 90V92.85M44.7751 97.65L41.2501 99.75M41.2501 99.75L37.7251 97.65M41.2501 99.75V103.5M38.2501 96.825C38.0191 96.9585 37.8279 97.1512 37.6962 97.3832C37.5644 97.6153 37.497 97.8782 37.5008 98.145V100.575C37.492 100.842 37.5548 101.107 37.6826 101.341C37.8103 101.576 37.9985 101.772 38.2276 101.91L40.5001 103.275C40.7301 103.412 40.9926 103.485 41.2603 103.486C41.528 103.488 41.7912 103.417 42.0226 103.283L44.2501 101.925C44.4812 101.792 44.6725 101.599 44.8044 101.367C44.9362 101.135 45.0038 100.872 45.0001 100.605V98.175C45.0087 97.9078 44.9459 97.6432 44.818 97.4085C44.6901 97.1738 44.5018 96.9775 44.2726 96.84L42.0001 95.475C41.77 95.338 41.5076 95.265 41.2398 95.2637C40.9721 95.2624 40.7089 95.3328 40.4776 95.4675L38.2501 96.825Z"/>
+      </svg>
+      Dados de Produtor
+    </a>
+    <a href="apis.html" class="mobile-nav-carousel__item mobile-nav-carousel__item--active">
+      <svg width="16" height="16" viewBox="36 143 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M41.25 151.25L42.75 149.75L41.25 148.25M44.25 152.75H47.25M39.75 145.25H50.25C51.0784 145.25 51.75 145.922 51.75 146.75V157.25C51.75 158.078 51.0784 158.75 50.25 158.75H39.75C38.9216 158.75 38.25 158.078 38.25 157.25V146.75C38.25 145.922 38.9216 145.25 39.75 145.25Z"/>
+      </svg>
+      APIs e ferramentas
+    </a>
+  </div>
+
+  <!-- Backdrop do drawer (mobile) -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <!-- =====================================================
+       PAGE SHELL
+  ===================================================== -->
+  <div class="page-shell">
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================= -->
+    <aside class="sidebar">
+      <!-- Back -->
+      <a href="#" class="sidebar__back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+        Voltar
+      </a>
+
+      <!-- Profile -->
+      <div class="sidebar__profile">
+        <div class="avatar-profile">
+          <img
+            class="avatar-profile__img"
+            src="https://www.figma.com/api/mcp/asset/e4a0d82b-a157-405c-bfdc-1913da272bc0"
+            alt="Maria Angela"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="avatar avatar--xl" style="display:none; background: var(--accent-light); color: var(--accent); font-size: 24px; font-weight: 600;">MA</div>
+
+          <div class="avatar-profile__edit" aria-label="Alterar foto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </div>
+        </div>
+        <p class="avatar-profile__label">Alterar foto</p>
+        <p class="sidebar__name">Maria Angela</p>
+        <p class="sidebar__email">mariangela@gmail.com</p>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar__nav">
+        <a href="index.html" class="nav-item">
+          <span class="nav-item__icon">
+            <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="9" cy="9" r="7.5"/>
+              <path d="M11.0625 7.125C11.0625 8.2641 10.1391 9.1875 9 9.1875C7.8609 9.1875 6.9375 8.2641 6.9375 7.125C6.9375 5.9859 7.8609 5.0625 9 5.0625C10.1391 5.0625 11.0625 5.9859 11.0625 7.125Z"/>
+              <path d="M4.125 14.25L4.5453 13.5145C5.213 12.3461 6.4555 11.625 7.8012 11.625H10.1988C11.5445 11.625 12.787 12.3461 13.4547 13.5145L13.875 14.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          Meus Dados
+        </a>
+
+        <a href="produtor.html" class="nav-item">
+          <span class="nav-item__icon">
+            <svg width="20" height="20" viewBox="36 86 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M46.8751 103.5H49.5001C49.8979 103.5 50.2794 103.342 50.5607 103.061C50.842 102.779 51.0001 102.398 51.0001 102V93M51.0001 93C51.0006 92.7623 50.9541 92.5269 50.8633 92.3073C50.7724 92.0877 50.6389 91.8883 50.4706 91.7205L47.7796 89.0295C47.6118 88.8611 47.4124 88.7277 47.1928 88.6368C46.9732 88.5459 46.7377 88.4994 46.5001 88.5M51.0001 93H47.2501C47.0511 93 46.8604 92.921 46.7197 92.7803C46.5791 92.6397 46.5001 92.4489 46.5001 92.25V88.5M46.5001 88.5H40.5001C40.1022 88.5 39.7207 88.658 39.4394 88.9393C39.1581 89.2206 39.0001 89.6022 39.0001 90V92.85M44.7751 97.65L41.2501 99.75M41.2501 99.75L37.7251 97.65M41.2501 99.75V103.5M38.2501 96.825C38.0191 96.9585 37.8279 97.1512 37.6962 97.3832C37.5644 97.6153 37.497 97.8782 37.5008 98.145V100.575C37.492 100.842 37.5548 101.107 37.6826 101.341C37.8103 101.576 37.9985 101.772 38.2276 101.91L40.5001 103.275C40.7301 103.412 40.9926 103.485 41.2603 103.486C41.528 103.488 41.7912 103.417 42.0226 103.283L44.2501 101.925C44.4812 101.792 44.6725 101.599 44.8044 101.367C44.9362 101.135 45.0038 100.872 45.0001 100.605V98.175C45.0087 97.9078 44.9459 97.6432 44.818 97.4085C44.6901 97.1738 44.5018 96.9775 44.2726 96.84L42.0001 95.475C41.77 95.338 41.5076 95.265 41.2398 95.2637C40.9721 95.2624 40.7089 95.3328 40.4776 95.4675L38.2501 96.825Z"/>
+            </svg>
+          </span>
+          Dados de Produtor
+        </a>
+
+        <a href="apis.html" class="nav-item nav-item--active">
+          <span class="nav-item__icon">
+            <svg width="20" height="20" viewBox="36 143 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M41.25 151.25L42.75 149.75L41.25 148.25M44.25 152.75H47.25M39.75 145.25H50.25C51.0784 145.25 51.75 145.922 51.75 146.75V157.25C51.75 158.078 51.0784 158.75 50.25 158.75H39.75C38.9216 158.75 38.25 158.078 38.25 157.25V146.75C38.25 145.922 38.9216 145.25 39.75 145.25Z"/>
+            </svg>
+          </span>
+          APIs e ferramentas
+        </a>
+      </nav>
+
+      <!-- Footer: Delete account -->
+      <div class="sidebar__footer">
+        <button class="nav-item nav-item--danger">
+          <span class="nav-item__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+              <path d="M10 11v6M14 11v6"/>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+            </svg>
+          </span>
+          Excluir minha conta
+        </button>
+      </div>
+    </aside>
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================= -->
+    <main class="page-main">
+
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="page-header__text">
+          <h1 class="page-header__title">APIs e Ferramentas</h1>
+          <p class="page-header__subtitle">Conecte a Fulltickets aos seus softwares favoritos.</p>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SECTION 1: Chaves de API (Tokens)
+      ============================================== -->
+      <div class="card">
+        <div class="card__header" style="justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: var(--space-8);">
+            <span class="card__header-icon">
+              <!-- Key icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+              </svg>
+            </span>
+            <h2 class="card__title">Chaves de API (Tokens)</h2>
+          </div>
+          <a href="#" class="btn btn--ghost btn--sm" target="_blank" style="gap: var(--space-6);">
+            Ler documentação para devs
+            <!-- External link icon -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+        </div>
+
+        <p class="card__description">Crie tokens exclusivos para integrar seu sistema próprio ou aplicativos de terceiros.</p>
+
+        <!-- Criar nova chave -->
+        <div class="card__subsection">
+          <div class="form-grid form-grid--2" style="grid-template-columns: 1fr auto; align-items: end;">
+            <div class="form-field">
+              <div class="input-wrapper">
+                <input type="text" class="input" id="api-key-name" placeholder="Nome da nova chave (ex: Meu Site)" />
+              </div>
+            </div>
+            <button class="btn btn--primary" id="btn-create-key" style="height: 44px;">
+              <!-- Plus icon -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              Criar Chave
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabela de chaves -->
+        <div class="card__subsection">
+          <div class="table-wrapper">
+            <table class="table">
+              <thead class="table__head">
+                <tr>
+                  <th class="table__head-cell">Nome</th>
+                  <th class="table__head-cell">Chave</th>
+                  <th class="table__head-cell" style="text-align: right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="api-keys-body">
+                <!-- Empty state (mostrado quando não há chaves) -->
+                <tr>
+                  <td class="table__empty" colspan="3">
+                    <div class="empty-state">
+                      <div class="empty-state__icon">
+                        <!-- Link/chain icon -->
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                      </div>
+                      <p class="empty-state__text">Nenhuma chave ativa no momento.</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           SECTION 2: Integração eNotas
+      ============================================== -->
+      <div class="card">
+        <div class="card__header">
+          <span class="card__header-icon" style="width: 40px; height: 40px; background: var(--accent-light); border-radius: var(--radius-8); display: flex; align-items: center; justify-content: center;">
+            <!-- Document/note icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </span>
+          <div>
+            <h2 class="card__title">Integração eNotas</h2>
+            <p class="card__description" style="margin-top: var(--space-4);">Automatize a emissão das suas notas fiscais conectando sua conta do eNotas.</p>
+          </div>
+        </div>
+
+        <!-- Toggle: Ativar integração -->
+        <div class="toggle-row">
+          <div class="toggle-row__info">
+            <p class="toggle-row__label">Ativar integração automática</p>
+            <p class="toggle-row__description">Emissão automática para meus próximos eventos.</p>
+          </div>
+          <label class="toggle">
+            <input class="toggle__input" type="checkbox" id="toggle-enotas" />
+            <span class="toggle__track">
+              <span class="toggle__thumb"></span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Ações -->
+        <div style="display: flex; align-items: center; gap: var(--space-16); margin-top: var(--space-20);">
+          <button class="btn btn--primary">
+            <!-- Key icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+            </svg>
+            Gerar Chave do eNotas
+          </button>
+          <a href="#" class="btn btn--ghost">Saiba mais</a>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- /page-shell -->
+
+  <!-- =====================================================
+       BOTTOM NAVIGATION (só mobile)
+  ===================================================== -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav__item">
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="9" cy="9" r="7.5"/>
+        <path d="M11.0625 7.125C11.0625 8.2641 10.1391 9.1875 9 9.1875C7.8609 9.1875 6.9375 8.2641 6.9375 7.125C6.9375 5.9859 7.8609 5.0625 9 5.0625C10.1391 5.0625 11.0625 5.9859 11.0625 7.125Z"/>
+        <path d="M4.125 14.25L4.5453 13.5145C5.213 12.3461 6.4555 11.625 7.8012 11.625H10.1988C11.5445 11.625 12.787 12.3461 13.4547 13.5145L13.875 14.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Meus
+      Dados
+    </a>
+
+    <a href="produtor.html" class="bottom-nav__item">
+      <svg viewBox="36 86 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M46.8751 103.5H49.5001C49.8979 103.5 50.2794 103.342 50.5607 103.061C50.842 102.779 51.0001 102.398 51.0001 102V93M51.0001 93C51.0006 92.7623 50.9541 92.5269 50.8633 92.3073C50.7724 92.0877 50.6389 91.8883 50.4706 91.7205L47.7796 89.0295C47.6118 88.8611 47.4124 88.7277 47.1928 88.6368C46.9732 88.5459 46.7377 88.4994 46.5001 88.5M51.0001 93H47.2501C47.0511 93 46.8604 92.921 46.7197 92.7803C46.5791 92.6397 46.5001 92.4489 46.5001 92.25V88.5M46.5001 88.5H40.5001C40.1022 88.5 39.7207 88.658 39.4394 88.9393C39.1581 89.2206 39.0001 89.6022 39.0001 90V92.85M44.7751 97.65L41.2501 99.75M41.2501 99.75L37.7251 97.65M41.2501 99.75V103.5M38.2501 96.825C38.0191 96.9585 37.8279 97.1512 37.6962 97.3832C37.5644 97.6153 37.497 97.8782 37.5008 98.145V100.575C37.492 100.842 37.5548 101.107 37.6826 101.341C37.8103 101.576 37.9985 101.772 38.2276 101.91L40.5001 103.275C40.7301 103.412 40.9926 103.485 41.2603 103.486C41.528 103.488 41.7912 103.417 42.0226 103.283L44.2501 101.925C44.4812 101.792 44.6725 101.599 44.8044 101.367C44.9362 101.135 45.0038 100.872 45.0001 100.605V98.175C45.0087 97.9078 44.9459 97.6432 44.818 97.4085C44.6901 97.1738 44.5018 96.9775 44.2726 96.84L42.0001 95.475C41.77 95.338 41.5076 95.265 41.2398 95.2637C40.9721 95.2624 40.7089 95.3328 40.4776 95.4675L38.2501 96.825Z"/>
+      </svg>
+      Produtor
+    </a>
+
+    <a href="apis.html" class="bottom-nav__item bottom-nav__item--active">
+      <svg viewBox="36 143 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M41.25 151.25L42.75 149.75L41.25 148.25M44.25 152.75H47.25M39.75 145.25H50.25C51.0784 145.25 51.75 145.922 51.75 146.75V157.25C51.75 158.078 51.0784 158.75 50.25 158.75H39.75C38.9216 158.75 38.25 158.078 38.25 157.25V146.75C38.25 145.922 38.9216 145.25 39.75 145.25Z"/>
+      </svg>
+      APIs
+    </a>
+
+    <a href="#" class="bottom-nav__item" onclick="history.back(); return false;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 5l-7 7 7 7"/>
+      </svg>
+      Voltar
+    </a>
+  </nav>
+
+  <script>
+    // Nav carrossel mobile: ativa item clicado
+    document.querySelectorAll('.mobile-nav-carousel__item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        document.querySelectorAll('.mobile-nav-carousel__item')
+          .forEach(i => i.classList.remove('mobile-nav-carousel__item--active'));
+        item.classList.add('mobile-nav-carousel__item--active');
+      });
+    });
+
+    // Dark mode toggle
+    (function() {
+      const toggle = document.getElementById('theme-toggle');
+      const html = document.documentElement;
+      function setTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        localStorage.setItem('ft-theme', theme);
+        const moon = toggle.querySelector('.icon-moon');
+        const sun = toggle.querySelector('.icon-sun');
+        moon.style.display = theme === 'dark' ? 'none' : 'block';
+        sun.style.display = theme === 'dark' ? 'block' : 'none';
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#1a1a1a' : '#ffffff';
+      }
+      const saved = localStorage.getItem('ft-theme');
+      if (saved) setTheme(saved);
+      else if (window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark');
+      toggle.addEventListener('click', () => {
+        setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+    })();
+
+    // User Dropdown Menu toggle
+    (function() {
+      const menuBtn = document.getElementById('menu-toggle');
+      const dropdown = document.getElementById('user-dropdown');
+      const backdrop = document.getElementById('user-dropdown-backdrop');
+      function openMenu() { dropdown.classList.add('is-open'); backdrop.classList.add('is-open'); menuBtn.setAttribute('aria-expanded', 'true'); document.body.classList.add('menu-open'); }
+      function closeMenu() { dropdown.classList.remove('is-open'); backdrop.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('menu-open'); }
+      menuBtn.addEventListener('click', () => dropdown.classList.contains('is-open') ? closeMenu() : openMenu());
+      backdrop.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dropdown.classList.contains('is-open')) { closeMenu(); menuBtn.focus(); } });
+      dropdown.querySelectorAll('.user-dropdown__item').forEach(item => item.addEventListener('click', closeMenu));
+    })();
+  </script>
+
+</body>
+</html>
+

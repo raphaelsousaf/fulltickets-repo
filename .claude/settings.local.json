@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where npx:*)",
+      "Bash(where node:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(node \"C:/Program Files/nodejs/node_modules/npm/bin/npx-cli.js\" --version)"
+    ]
+  }
+}

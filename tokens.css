@@ -1,0 +1,143 @@
+/* =========================================================
+   FULLTICKETS — Design Tokens
+   Extraídos do Figma: Fulltickets Starter File
+   ========================================================= */
+
+:root {
+
+  /* -------------------------------------------------------
+     COLORS — Primitives
+  ------------------------------------------------------- */
+  --color-blue-50:  #d5e4ff;   /* accent/light          */
+  --color-blue-100: #1254ff;   /* accent/default        */
+  --color-blue-900: #092570;   /* text/blue/high        */
+
+  --color-neutral-0:   #ffffff; /* neutrals/always-white */
+  --color-neutral-50:  #f0f0f0; /* neutrals/surface-alt  */
+  --color-neutral-100: #e8e8e8; /* neutrals/subtle       */
+  --color-neutral-200: #c8c8c8; /* neutrals/line / placeholder */
+  --color-neutral-400: #787878; /* neutrals/low-contrast */
+  --color-neutral-700: #3c3c3c; /* text/neutrals/middle  */
+  --color-neutral-900: #171717; /* neutrals/on-surface   */
+
+  --color-alpha-gray-4:  rgba(80,80,80,0.04);  /* alpha/gray/4  */
+  --color-alpha-gray-12: rgba(80,80,80,0.12);  /* alpha/gray/12 */
+
+  --color-feedback-info: #1254ff; /* feedback/info/default */
+
+  --color-danger: #e53e3e;
+
+  /* -------------------------------------------------------
+     COLORS — Semantic aliases
+  ------------------------------------------------------- */
+  --surface:          var(--color-neutral-0);
+  --surface-alt:      var(--color-neutral-50);
+  --surface-subtle:   var(--color-neutral-100);
+  --border-default:   var(--color-neutral-200);
+  --border-subtle:    var(--color-neutral-100);
+
+  --text-high:        var(--color-neutral-900);
+  --text-middle:      var(--color-neutral-700);
+  --text-low:         var(--color-neutral-400);
+  --text-placeholder: var(--color-neutral-200);
+
+  --accent:           var(--color-blue-100);
+  --accent-light:     var(--color-blue-50);
+  --accent-text:      var(--color-blue-900);
+
+  /* -------------------------------------------------------
+     TYPOGRAPHY
+  ------------------------------------------------------- */
+  --font-family-heading: "Archivo", sans-serif;
+  --font-family-body:    "Archivo", sans-serif;
+
+  --font-size-10: 10px;
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-18: 18px;
+  --font-size-24: 24px;
+  --font-size-32: 32px;
+
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+
+  --line-height-tight:  1.2;
+  --line-height-normal: 1.4;
+  --line-height-loose:  1.5;
+
+  /* Text styles */
+  --text-h5-size:   var(--font-size-32);
+  --text-h5-weight: var(--font-weight-semibold);
+  --text-h5-lh:     var(--line-height-tight);
+
+  --text-h6-size:   var(--font-size-24);
+  --text-h6-weight: var(--font-weight-semibold);
+  --text-h6-lh:     var(--line-height-tight);
+
+  /* -------------------------------------------------------
+     SPACING
+  ------------------------------------------------------- */
+  --space-0:  0px;
+  --space-4:  4px;
+  --space-6:  6px;
+  --space-8:  8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-72: 72px;
+
+  /* -------------------------------------------------------
+     BORDER RADIUS
+  ------------------------------------------------------- */
+  --radius-6:    6px;
+  --radius-8:    8px;
+  --radius-full: 999px;
+
+  /* -------------------------------------------------------
+     COMPONENT SIZES
+  ------------------------------------------------------- */
+  --component-20: 20px;
+  --icon-size-16: 16px;
+  --icon-size-20: 20px;
+
+  /* -------------------------------------------------------
+     SHADOWS
+  ------------------------------------------------------- */
+  --shadow-card: 0px 1px 3px rgba(0,0,0,0.08), 0px 1px 2px rgba(0,0,0,0.04);
+}
+
+/* =========================================================
+   DARK MODE — Semantic token overrides
+   ========================================================= */
+[data-theme="dark"] {
+  --surface:          #1a1a1a;
+  --surface-alt:      #242424;
+  --surface-subtle:   #2e2e2e;
+  --border-default:   #3a3a3a;
+  --border-subtle:    #2e2e2e;
+
+  --text-high:        #f0f0f0;
+  --text-middle:      #b0b0b0;
+  --text-low:         #787878;
+  --text-placeholder: #505050;
+
+  --accent:           #4d7cff;
+  --accent-light:     #1e2d52;
+  --accent-text:      #a3bfff;
+
+  --color-alpha-gray-4:  rgba(255,255,255,0.04);
+  --color-alpha-gray-12: rgba(255,255,255,0.12);
+
+  --color-danger: #f56565;
+
+  --shadow-card: 0px 1px 3px rgba(0,0,0,0.3), 0px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Transição suave ao trocar tema */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}

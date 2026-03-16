@@ -1,0 +1,712 @@
+/* =========================================================
+   FULLTICKETS — Responsive Breakpoints
+   Large Desktop: > 1280px (stretch content)
+   Desktop: ≤ 1280px
+   Tablet: ≤ 1024px
+   Tablet portrait / Large mobile: ≤ 768px
+   Mobile: ≤ 640px
+   Small mobile: ≤ 480px
+   ========================================================= */
+
+/* -------------------------------------------------------
+   Elementos ocultos por padrão (só visíveis em mobile)
+------------------------------------------------------- */
+.profile-bar-mobile {
+  display: none;
+}
+
+.bottom-nav {
+  display: none;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+.mobile-nav-carousel {
+  display: none;
+}
+
+
+/* -------------------------------------------------------
+   LARGE DESKTOP (> 1280px)
+   Conteúdo se expande para preencher espaço
+------------------------------------------------------- */
+@media (min-width: 1281px) {
+  .page-main {
+    padding: var(--space-32) var(--space-72);
+  }
+
+  .form-grid--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-grid--3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+
+/* -------------------------------------------------------
+   DESKTOP (≤ 1280px)
+------------------------------------------------------- */
+@media (max-width: 1280px) {
+  .page-main {
+    padding: var(--space-32) var(--space-24);
+  }
+}
+
+
+/* -------------------------------------------------------
+   TABLET  (≤ 1024px)
+------------------------------------------------------- */
+@media (max-width: 1024px) {
+
+  /* Sidebar: mais estreita */
+  .sidebar {
+    width: 200px;
+    padding: var(--space-12) var(--space-8);
+  }
+
+  .sidebar__name {
+    font-size: var(--font-size-14);
+  }
+
+  .sidebar__email {
+    font-size: var(--font-size-10);
+  }
+
+  /* Main: padding reduzido */
+  .page-main {
+    padding: var(--space-24) var(--space-20);
+    gap: var(--space-20);
+  }
+
+  /* Grids: 3 colunas → 2 + 1 stacked */
+  .form-grid--3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-grid--3> :last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Card padding */
+  .card {
+    padding: var(--space-20);
+  }
+
+  /* Logo: esconde horizontal, mostra ícone */
+  .logo__full {
+    display: none;
+  }
+
+  .logo__icon-only {
+    display: block;
+  }
+}
+
+
+/* -------------------------------------------------------
+   TABLET PORTRAIT / LARGE MOBILE  (≤ 768px)
+   Sidebar oculta, layout mobile ativado
+------------------------------------------------------- */
+@media (max-width: 768px) {
+
+  /* ---- Navbar ---- */
+  .navbar {
+    padding: 0 var(--space-16);
+    height: 52px;
+    position: sticky;
+    top: 0;
+    z-index: 201; /* above backdrop (199) and dropdown (200) */
+  }
+
+  /* Esconde "Minha conta" e divisor */
+  .navbar__link,
+  .navbar__divider {
+    display: none;
+  }
+
+  /* ---- Nav Carrossel Mobile (oculto — bottom-nav assume) ---- */
+  .mobile-nav-carousel {
+    display: none !important;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-16);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-subtle);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    position: sticky;
+    top: 52px;
+    z-index: 99;
+  }
+
+  .mobile-nav-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-nav-carousel__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-8) var(--space-12);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-middle);
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1.5px solid var(--border-default);
+    background: var(--surface);
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-carousel__item svg {
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-carousel__item--active {
+    background: var(--accent);
+    color: var(--color-neutral-0);
+    border-color: var(--accent);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .mobile-nav-carousel__item:not(.mobile-nav-carousel__item--active):hover {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ---- Sidebar: oculta ---- */
+  .sidebar {
+    display: none;
+  }
+
+  .sidebar-backdrop {
+    display: none !important;
+  }
+
+  /* ---- Page shell: bloco simples ---- */
+  .page-shell {
+    display: block;
+  }
+
+  /* ---- Main ---- */
+  .page-main {
+    padding: var(--space-20) var(--space-16);
+    gap: var(--space-16);
+    max-width: 100%;
+  }
+
+  /* ---- Profile bar mobile (card vertical centralizado) ---- */
+  .profile-bar-mobile {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-24) var(--space-16);
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-8);
+    margin-bottom: var(--space-4);
+    gap: 0;
+  }
+
+  /* Avatar wrapper (posiciona a badge) */
+  .profile-bar-mobile__avatar-wrapper {
+    position: relative;
+    display: inline-flex;
+    margin-bottom: var(--space-4);
+  }
+
+  /* Anel azul lavanda ao redor do avatar */
+  .profile-bar-mobile__avatar-ring {
+    width: 88px;
+    height: 88px;
+    border-radius: var(--radius-full);
+    border: 3px solid #b8c8f0;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .profile-bar-mobile__img {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    display: block;
+  }
+
+  .profile-bar-mobile__fallback {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-full);
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 24px;
+    font-weight: var(--font-weight-semibold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Badge azul de edição */
+  .profile-bar-mobile__edit-badge {
+    position: absolute;
+    bottom: 4px;
+    right: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-full);
+    background: var(--accent);
+    border: 2.5px solid var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    transition: background 0.15s;
+  }
+
+  .profile-bar-mobile__edit-badge:hover {
+    background: var(--color-blue-900);
+  }
+
+  .profile-bar-mobile__edit-badge svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* Label "Alterarfoto" */
+  .profile-bar-mobile__label {
+    font-size: var(--font-size-12);
+    color: var(--text-low);
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-12);
+    text-align: center;
+  }
+
+  /* Nome */
+  .profile-bar-mobile__name {
+    font-size: var(--font-size-18);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-high);
+    text-align: center;
+    line-height: var(--line-height-tight);
+  }
+
+  /* Email */
+  .profile-bar-mobile__email {
+    font-size: var(--font-size-14);
+    color: var(--text-low);
+    text-align: center;
+    margin-top: var(--space-4);
+  }
+
+  /* Footer com botão Excluir */
+  .profile-bar-mobile__footer {
+    width: 100%;
+    margin-top: var(--space-24);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: center;
+  }
+
+  .profile-bar-mobile__delete {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-16);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-6);
+    color: var(--color-danger);
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .profile-bar-mobile__delete:hover {
+    background: #fef2f2;
+  }
+
+  /* ---- Page header: empilha título + botão ---- */
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+  }
+
+  .page-header__title {
+    font-size: var(--font-size-24);
+  }
+
+  .page-header .btn--primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ---- Cards ---- */
+  .card {
+    padding: var(--space-16);
+  }
+
+  .card__header {
+    margin-bottom: var(--space-16);
+  }
+
+  /* ---- Bottom Navigation (flutuante — Fulltickets DS) ---- */
+  .bottom-nav {
+    display: flex !important;
+    position: fixed;
+    bottom: var(--space-8);
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    max-width: calc(100% - var(--space-16));
+    background: var(--surface-alt);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.08),
+      0 1px 4px rgba(0, 0, 0, 0.04);
+    z-index: 100;
+    align-items: stretch;
+    padding: var(--space-8);
+    gap: var(--space-16);
+  }
+
+  .bottom-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: var(--space-16) var(--space-12);
+    border-radius: 14px;
+    color: var(--text-low);
+    font-size: 11px;
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+    width: 72px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .bottom-nav__item svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Item ativo: fundo branco arredondado (card dentro do card) */
+  .bottom-nav__item--active {
+    color: var(--text-high);
+    font-weight: var(--font-weight-semibold);
+    background: var(--surface);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+    border-radius: 14px;
+  }
+
+  .bottom-nav__item:not(.bottom-nav__item--active):hover {
+    color: var(--text-high);
+  }
+
+  /* Compensar bottom-nav flutuante */
+  .page-main {
+    padding-bottom: 100px;
+  }
+
+  /* ---- User Dropdown → Bottom Sheet ---- */
+
+  /* Keep backdrop functional (click-to-close) but make it visually transparent.
+     The visual dark overlay is handled by body.menu-open::after instead,
+     which starts below the navbar to avoid darkening it. */
+  .user-dropdown-backdrop.is-open {
+    background: transparent;
+  }
+
+  /* Body pseudo-element backdrop: starts BELOW the navbar */
+  body.menu-open::after {
+    content: '';
+    position: fixed;
+    top: 52px; /* below navbar */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 199;
+    pointer-events: none; /* clicks pass through to backdrop element */
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Hide bottom nav when menu is open */
+  body.menu-open .bottom-nav {
+    display: none !important;
+  }
+
+  .user-dropdown {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-width: unset;
+    width: 100%;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.15);
+    max-height: 85vh;
+    overflow-y: auto;
+
+    /* Bottom sheet animation */
+    opacity: 1;
+    transform: translateY(100%);
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .user-dropdown.is-open {
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* Handle indicator */
+  .user-dropdown__handle {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-12) 0 var(--space-4);
+  }
+  .user-dropdown__handle::after {
+    content: '';
+    width: 36px;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: var(--border-default);
+  }
+
+  /* Bigger avatar on mobile */
+  .user-dropdown__avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Bigger touch targets */
+  .user-dropdown__item {
+    padding: var(--space-16);
+    font-size: var(--font-size-16);
+  }
+  .user-dropdown__item-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Safe area bottom padding */
+  .user-dropdown__list {
+    padding-bottom: calc(var(--space-16) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+
+/* -------------------------------------------------------
+   MOBILE (≤ 640px)
+   Grids empilhadas, touch-friendly
+------------------------------------------------------- */
+@media (max-width: 640px) {
+
+  /* Grids: tudo 1 coluna */
+  .form-grid--2,
+  .form-grid--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid--3> :last-child {
+    grid-column: auto;
+  }
+
+  /* Inputs maiores para touch */
+  .input {
+    height: 48px;
+    font-size: var(--font-size-16);
+  }
+
+  .input--select {
+    font-size: var(--font-size-16);
+  }
+
+  /* Botão save full width com mais padding */
+  .btn--lg {
+    padding: var(--space-16) var(--space-24);
+    font-size: var(--font-size-16);
+  }
+
+  /* Card title menor */
+  .card__title {
+    font-size: var(--font-size-18);
+  }
+
+  /* Navbar mais compacto */
+  .navbar {
+    height: 48px;
+  }
+
+  .mobile-nav-carousel {
+    top: 48px;
+  }
+
+  .logo__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Backdrop starts lower since navbar is 48px here */
+  body.menu-open::after {
+    top: 48px;
+  }
+}
+
+
+/* -------------------------------------------------------
+   SMALL MOBILE (≤ 480px)
+   Ajustes finos para telas mínimas
+------------------------------------------------------- */
+@media (max-width: 480px) {
+
+  /* Padding mínimo */
+  .page-main {
+    padding: var(--space-16) var(--space-12);
+    gap: var(--space-12);
+  }
+
+  /* Cards com menos padding */
+  .card {
+    padding: var(--space-12);
+    border-radius: var(--radius-6);
+  }
+
+  .card__header {
+    margin-bottom: var(--space-12);
+  }
+
+  /* Page header */
+  .page-header {
+    gap: var(--space-12);
+    margin-bottom: var(--space-12);
+  }
+
+  .page-header__title {
+    font-size: 20px;
+  }
+
+  .page-header__subtitle {
+    font-size: var(--font-size-12);
+  }
+
+  /* Botões e inputs */
+  .btn--lg {
+    padding: var(--space-12) var(--space-16);
+  }
+
+  /* Labels menores */
+  .form-field__label {
+    font-size: var(--font-size-12);
+  }
+
+  .hint {
+    font-size: 11px;
+  }
+
+  /* Nav carousel items menores */
+  .mobile-nav-carousel__item {
+    padding: var(--space-6) var(--space-8);
+    font-size: var(--font-size-12);
+  }
+
+  /* Profile bar mais compacto */
+  .profile-bar-mobile {
+    padding: var(--space-8) var(--space-12);
+  }
+
+  .profile-bar-mobile__img {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Bottom nav mais compacto */
+  .bottom-nav {
+    height: 54px;
+    bottom: var(--space-12);
+    left: var(--space-12);
+    right: var(--space-12);
+    transform: none;
+    width: auto;
+    justify-content: center;
+  }
+
+  .bottom-nav__item {
+    min-width: 48px;
+    padding: var(--space-4) var(--space-8);
+    font-size: 9px;
+  }
+
+  .bottom-nav__item svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+
+/* -------------------------------------------------------
+   SAFE AREA & ACCESSIBILITY
+------------------------------------------------------- */
+@supports (padding: env(safe-area-inset-bottom)) {
+  @media (max-width: 768px) {
+    .bottom-nav {
+      bottom: calc(var(--space-16) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .page-main {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+}
+
+/* Smooth layout transitions on resize */
+.page-shell,
+.page-main,
+.sidebar,
+.card,
+.form-grid,
+.navbar {
+  transition: padding 0.2s ease, gap 0.2s ease;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  .page-shell,
+  .page-main,
+  .sidebar,
+  .card,
+  .form-grid,
+  .navbar {
+    transition: none;
+  }
+}
